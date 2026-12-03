@@ -1,0 +1,3 @@
+GET /index.html
+GET /cmd.exe?/c+dir
+GET /about.html

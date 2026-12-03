@@ -1,0 +1,3 @@
+GET /index.html
+GET /home.html
+GET /about.html
