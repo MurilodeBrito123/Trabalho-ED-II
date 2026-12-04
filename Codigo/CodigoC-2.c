@@ -258,7 +258,8 @@ void anagram_adicionar_ruim(Anagram *a, const char *assinatura)
     }
 }
 
-// Treina o modelo com um pacote considerado normal. Retorna true se o pacote foi aceito no treino, false se foi descartado.
+// Treina o modelo com um pacote considerado normal. Retorna true se o pacote foi aceito 
+//no treino, false se foi descartado.
 bool anagram_treinar(Anagram *a, const char *pacote)
 {
     if (!a || !pacote)
