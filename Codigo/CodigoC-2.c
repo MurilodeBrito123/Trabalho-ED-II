@@ -11,8 +11,8 @@
 typedef struct
 {
     uint8_t *bits; // vetor de bits empacotado em bytes
-    size_t m;      // quantidade total de bits
-    unsigned k;    // quantidade de funcoes de hash
+    size_t m; // quantidade total de bits
+    unsigned k; // quantidade de funcoes de hash
 } Bloom;
 
 // Cria um Filtro de Bloom com 'm' bits zerados e 'k' hashes
@@ -92,13 +92,13 @@ double bloom_fp_teorico(size_t m, unsigned k, size_t n_elementos)
 
 typedef struct
 {
-    Bloom *normal;          // n-grams vistos no trafego limpo
-    Bloom *ruim;            // n-grams de assinaturas maliciosas
-    size_t n;               // tamanho da janela (n-gram)
-    double peso_ruim;       // peso t para n-grams ruins (artigo: 5.0)
+    Bloom *normal; // n-grams vistos no trafego limpo
+    Bloom *ruim; // n-grams de assinaturas maliciosas
+    size_t n; // tamanho da janela (n-gram)
+    double peso_ruim; // peso t para n-grams ruins (artigo: 5.0)
     double limite_descarte; // descarta pacote de treino se > 5% ruim (0.05)
-    uint8_t *mascara;       // máscara secreta para testes randomizados
-    size_t tam_mascara;     // tamanho da máscara em bytes
+    uint8_t *mascara; // máscara secreta para testes randomizados
+    size_t tam_mascara; // tamanho da máscara em bytes
 } Anagram;
 
 typedef struct
@@ -112,11 +112,11 @@ typedef struct
 
 typedef struct
 {
-    size_t total;       // T: total de n-grams do pacote
-    size_t novos;       // n-grams ausentes no BF normal e ausentes no BF ruim
+    size_t total; // T: total de n-grams do pacote
+    size_t novos; // n-grams ausentes no BF normal e ausentes no BF ruim
     size_t novos_ruins; // n-grams ausentes no BF normal, mas presentes no BF ruim
-    double score_puro;  // (novos + novos_ruins) / T
-    double score;       // (novos + peso_ruim * novos_ruins) / T
+    double score_puro; // (novos + novos_ruins) / T
+    double score; // (novos + peso_ruim * novos_ruins) / T
 } ResultadoScore;
 
 ResultadoScore anagram_avaliar(const Anagram *a, const char *pacote);
@@ -372,9 +372,9 @@ int main(void)
     anagram_treinar(modelo, "GET /home");
 
     printf("=== 1. Teste sem BF ruim (limiar = 0.30) ===\n");
-    testar_pacote(modelo, "GET /index", 0.30);      // esperado: score 0.00
+    testar_pacote(modelo, "GET /index", 0.30); // esperado: score 0.00
     testar_pacote(modelo, "GET /home/index", 0.30); // esperado: score 0.15
-    testar_pacote(modelo, "GET /cmd.exe", 0.30);    // esperado: score 0.70
+    testar_pacote(modelo, "GET /cmd.exe", 0.30); // esperado: score 0.70
 
     // 2) Adicionando assinatura maliciosa no BF ruim (peso t = 5)
     anagram_adicionar_ruim(modelo, "cmd.exe");
