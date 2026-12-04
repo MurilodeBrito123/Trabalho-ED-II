@@ -166,3 +166,34 @@ https://ids.cs.columbia.edu/sites/default/files/anagram-camera-fixed.pdf
 O desenvolvimento deste projeto proporcionou a aplicação prática de conceitos de Estruturas de Dados, principalmente Filtros de Bloom, funções hash, análise de sequências e estruturas probabilísticas.
 
 Além disso, permitiu explorar como esses conceitos podem ser utilizados em um problema real de segurança computacional: a identificação de anomalias em conteúdos de rede.
+
+## Como compilar e executar
+
+Para executar o projeto, é necessário ter o compilador GCC instalado e realizar a compilação vinculando a biblioteca matemática (`libm`), utilizada nas funções de cálculo do Filtro de Bloom.
+
+**1. Instale o GCC (Ubuntu/Debian):**
+
+```bash
+sudo apt update
+sudo apt install build-essential
+```
+
+**2. Compile o programa:**
+
+```bash
+gcc -std=c11 -Wall -Wextra -O2 CodigoC_Anagram_com_testes_randomizados.c -o anagram -lm
+```
+
+> **Importante:** O parâmetro `-lm` deve ser utilizado para vincular a biblioteca matemática, necessária para as funções `pow()` e `exp()` utilizadas no projeto. Sem essa vinculação, a compilação pode apresentar erros de referência indefinida (*undefined reference*).
+
+**3. Execute o programa:**
+
+```bash
+./anagram
+```
+
+### Compilação pelo VS Code
+
+Caso utilize o VS Code com a extensão C/C++, lembre-se de adicionar `-lm` às opções de vinculação (*linker flags*) nas configurações de compilação.
+
+Apenas configurar o GCC como compilador não é suficiente: a biblioteca matemática também precisa ser vinculada ao executável.
