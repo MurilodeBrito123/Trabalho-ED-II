@@ -9,9 +9,9 @@
 // 1.FILTRO DE BLOOM (BF)
 
 typedef struct {
-    uint8_t *bits;   // vetor de bits empacotado em bytes
-    size_t   m;      // quantidade total de bits 
-    unsigned k;      // quantidade de funcoes de hash
+    uint8_t *bits; // vetor de bits empacotado em bytes
+    size_t   m; // quantidade total de bits 
+    unsigned k; // quantidade de funcoes de hash
 } Bloom;
 
 // Cria um Filtro de Bloom com 'm' bits zerados e 'k' hashes
@@ -152,8 +152,8 @@ ResultadoRandomizado anagram_avaliar_randomizado(
 
     size_t usados[2] = {0, 0};
 
-    /* A máscara é aplicada ciclicamente às posições do payload. Bytes com bit 1 vão para a partição 1; bytes com bit 0, 
-    para a 0. */
+    /* A máscara é aplicada ciclicamente às posições do payload. Bytes com bit 1 vão para 
+    a partição 1; bytes com bit 0, para a 0. */
     for (size_t i = 0; i < len; i++) {
         unsigned grupo = a->mascara[i % a->tam_mascara] ? 1u : 0u;
         partes[grupo][usados[grupo]++] = pacote[i];
@@ -305,8 +305,8 @@ static void testar_pacote_randomizado(
 }
 
 int main(void) {
-    /* Semente aleatória para a demonstração da máscara.
-       rand() serve para fins didáticos; não é gerador criptográfico. */
+    /* Semente aleatória para a demonstração da máscara. rand() serve para fins didáticos; 
+    não é gerador criptográfico. */
     srand((unsigned)time(NULL));
 
     // Cria modelo com n = 3 (trigramas), 65536 bits (8 KB) e k = 4 hashes
